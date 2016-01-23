@@ -1,6 +1,5 @@
 jQuery( document ).ready( function($) {
 
-
     var fieldData = "";
     YoastSEO_ACF_Content_Analysis = function() {
         
@@ -14,7 +13,6 @@ jQuery( document ).ready( function($) {
     YoastSEO_ACF_Content_Analysis.prototype.appendACFFields = function(  ) {
 
         var $this = this;
-
         $.ajax({
             url: yoast_acf_settings.ajax_url,
             type: 'POST',
@@ -25,16 +23,14 @@ jQuery( document ).ready( function($) {
             }
         })
         .done(function(acf_fields) {
-            
+
             $this.setFieldData(acf_fields);
             
 
         })
-        .fail(function() {
+        .fail(function(data) {
             console.log("error");
-        })
-        .always(function() {
-            console.log("complete");
+            console.log(data);
         });
         
     };
